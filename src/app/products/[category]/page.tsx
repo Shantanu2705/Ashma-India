@@ -6,6 +6,8 @@ import { ArrowRight, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 
 export const dynamicParams = false;
+export const dynamic = 'force-static';
+export const revalidate = false;
 
 export async function generateStaticParams() {
   return CATEGORIES.map((category) => ({

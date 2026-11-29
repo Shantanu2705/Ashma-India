@@ -5,6 +5,8 @@ import { ArrowLeft, CheckCircle2, ShieldCheck, PhoneCall } from "lucide-react";
 import ProductGallery from "@/components/products/ProductGallery";
 
 export const dynamicParams = false;
+export const dynamic = 'force-static';
+export const revalidate = false;
 
 export async function generateStaticParams() {
   return CATEGORIES.flatMap((category) => 

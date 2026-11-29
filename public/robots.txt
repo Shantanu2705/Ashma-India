@@ -1,12 +1,61 @@
 # User-agent configuration
 User-agent: *
-Allow: /
-Allow: /products$
-Allow: /products/ro-purifiers$
-Allow: /products/commercial-ro$
-Allow: /products/chimneys$
-Allow: /products/dispensers$
-Disallow: /*?*
+Disallow: /products/
 Disallow: /api/
+Disallow: /*?*
+
+# Allow top-level marketing and directory pages
+Allow: /$
+Allow: /products$
+Allow: /about
+Allow: /contact
+Allow: /services
+Allow: /gallery
+Allow: /brands
+Allow: /privacy
+Allow: /terms
+
+# Block known aggressive scrapers and AI crawler bots completely to prevent traffic spikes
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
 
 Sitemap: https://ashmaindia.com/sitemap.xml
