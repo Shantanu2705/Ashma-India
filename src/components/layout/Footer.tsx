@@ -162,7 +162,7 @@ export default function Footer() {
           >
             <span className="w-2 h-2 rounded-full bg-[#FF6300] animate-ping" />
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#FF6300] group-hover:text-[#E05500] animate-blink">
-              Designed by Digital Dictionary
+              Designed by Digital Dictionary Siliguri
             </span>
           </a>
         </div>
