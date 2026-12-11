@@ -42,7 +42,7 @@ export default function Hero() {
 
   return (
     <section className="relative w-full min-h-screen pt-24 pb-16 overflow-hidden bg-[#FFFAF7] flex items-center border-b border-[#DBD7D4]">
-      {/* Full-Screen Crystal Clear Award Photographs (Zero Blur, Zero Overlay Haze) */}
+      {/* Full-Screen Award Photographs with Very Subtle Blur */}
       <div className="absolute inset-0 z-0">
         {HERO_BACKGROUNDS.map((bg, idx) => {
           // Defer rendering hidden background slides until after initial LCP paint
@@ -67,6 +67,8 @@ export default function Hero() {
             </div>
           );
         })}
+        {/* Very subtle blur & light water-navy wash for foreground legibility */}
+        <div className="absolute inset-0 backdrop-blur-[2px] bg-[#0C1D42]/20 pointer-events-none" />
       </div>
 
       {/* Overlay Content */}
