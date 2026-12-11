@@ -25,36 +25,48 @@ const HERO_BACKGROUNDS = [
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [preloadNext, setPreloadNext] = useState(false);
 
   useEffect(() => {
+    const preloadTimer = setTimeout(() => {
+      setPreloadNext(true);
+    }, 1500);
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_BACKGROUNDS.length);
     }, 6000);
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(preloadTimer);
+      clearInterval(timer);
+    };
   }, []);
 
   return (
     <section className="relative w-full min-h-screen pt-24 pb-16 overflow-hidden bg-[#FFFAF7] flex items-center border-b border-[#DBD7D4]">
       {/* Full-Screen Crystal Clear Award Photographs (Zero Blur, Zero Overlay Haze) */}
       <div className="absolute inset-0 z-0">
-        {HERO_BACKGROUNDS.map((bg, idx) => (
-          <div
-            key={bg.src}
-            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-              idx === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          >
-            <Image
-              src={bg.src}
-              alt={bg.alt}
-              fill
-              priority={idx === 0}
-              loading={idx === 0 ? "eager" : "lazy"}
-              className={`object-cover ${bg.position}`}
-              sizes="100vw"
-            />
-          </div>
-        ))}
+        {HERO_BACKGROUNDS.map((bg, idx) => {
+          // Defer rendering hidden background slides until after initial LCP paint
+          if (!preloadNext && idx > 0) return null;
+          return (
+            <div
+              key={bg.src}
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                idx === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              <Image
+                src={bg.src}
+                alt={bg.alt}
+                fill
+                priority={idx === 0}
+                fetchPriority={idx === 0 ? "high" : "low"}
+                loading="eager"
+                className={`object-cover ${bg.position}`}
+                sizes="100vw"
+              />
+            </div>
+          );
+        })}
       </div>
 
       {/* Overlay Content */}

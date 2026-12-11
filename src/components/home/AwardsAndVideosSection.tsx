@@ -141,7 +141,7 @@ function EndlessVideoCard({
           }
         });
       },
-      { rootMargin: "300px 0px", threshold: 0.05 }
+      { rootMargin: "150px 0px", threshold: 0.1 }
     );
 
     observer.observe(el);
@@ -171,7 +171,7 @@ function EndlessVideoCard({
         video.featured ? "lg:col-span-6" : "lg:col-span-3"
       }`}
     >
-      <div className={`relative w-full ${video.aspect} bg-[#1D1510]/5 overflow-hidden`}>
+      <div className={`relative w-full ${video.aspect} bg-[#0C1D42] overflow-hidden`}>
         <video
           ref={videoRef}
           src={shouldLoad ? video.src : undefined}
@@ -180,8 +180,8 @@ function EndlessVideoCard({
           loop
           muted={isMuted}
           playsInline
-          preload={shouldLoad ? "auto" : "none"}
-          className="w-full h-full object-cover"
+          preload={shouldLoad ? "metadata" : "none"}
+          className={video.featured ? "w-full h-full object-contain" : "w-full h-full object-cover"}
         />
 
         {/* Top Badges */}
