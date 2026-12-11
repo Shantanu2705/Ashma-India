@@ -71,9 +71,9 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/brands" className="text-[#716B67] hover:text-[#FF6300] transition-colors text-sm flex items-center gap-1.5 group">
+                <Link href="/products" className="text-[#716B67] hover:text-[#FF6300] transition-colors text-sm flex items-center gap-1.5 group">
                   <ArrowRight className="w-3.5 h-3.5 text-[#FF6300] opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <span>Brands We Deal In</span>
+                  <span>Our Products</span>
                 </Link>
               </li>
               <li>

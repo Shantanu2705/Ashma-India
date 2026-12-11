@@ -3,7 +3,6 @@ import PageHeader from "@/components/layout/PageHeader";
 import AboutSnippet from "@/components/home/AboutSnippet";
 import AwardsAndVideosSection from "@/components/home/AwardsAndVideosSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
-import BrandsMarquee from "@/components/home/BrandsMarquee";
 import ContactSnippet from "@/components/home/ContactSnippet";
 import Image from "next/image";
 import { Target, Compass, ShieldCheck } from "lucide-react";
@@ -134,7 +133,6 @@ export default function AboutPage() {
 
       <WhyChooseUs />
       <AwardsAndVideosSection />
-      <BrandsMarquee />
       <ContactSnippet />
     </>
   );
