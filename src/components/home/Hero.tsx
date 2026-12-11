@@ -4,34 +4,53 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronDown, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, ChevronDown, CheckCircle2, Award } from "lucide-react";
 
-const HERO_MODELS = [
+const HERO_SHOWCASE = [
   {
-    id: "flagship",
-    name: "Flagship Lineup",
-    badge: "Premium Series",
-    image: "/images/products/ro-purifiers/ashma-ream-salto-alcea-lineup.jpg",
-    specs: ["Multi-Stage RO+UV+TDS", "12-15 LPH Flow Rate", "Copper & Alkaline"],
+    id: "award-2026",
+    name: "Award 2026",
+    badge: "News18 Leadership Conclave Winner",
+    image: "/images/awards/award-news18-trophy.jpg",
+    isPortrait: true,
+    specs: ["Eminent Leader 2026", "Water Treatment & Chimneys", "Swagata Enterprise"],
+    ctaHref: "/about",
+    ctaLabel: "Our Honours",
+  },
+  {
+    id: "dignitary",
+    name: "CII & Icons",
+    badge: "With Football Legend Bhaichung Bhutia",
+    image: "/images/awards/award-bhaichung-bhutia.jpg",
+    isPortrait: true,
+    specs: ["CII North Bengal", "Young Indians Partner", "50K+ Happy Families"],
+    ctaHref: "/gallery",
+    ctaLabel: "Award Gallery",
+  },
+  {
+    id: "viat",
+    name: "Ashma VIAT",
+    badge: "Flagship Navy Series",
+    image: "/images/products/ro-purifiers/ashma-viat-navy.jpg",
+    isPortrait: false,
+    specs: ["Multi-Stage RO+UV+TDS", "12-15 LPH Flow Rate", "Smart LED Display"],
+    ctaHref: "/products/ro-purifiers/viat",
+    ctaLabel: "View Specs",
   },
   {
     id: "salto",
     name: "Ashma Salto",
-    badge: "Zinc & Copper Infused",
-    image: "/images/products/ro-purifiers/ashma-salto-ro.jpg",
-    specs: ["12L Water Storage", "Active Minerals", "SMPS Power Supply"],
-  },
-  {
-    id: "alcea",
-    name: "Ashma Alcea",
-    badge: "Smart Filtration",
-    image: "/images/products/ro-purifiers/ashma-alcea-ro.jpg",
-    specs: ["RO+UV+UF+Minerals", "Food-Grade Body", "Leak-Proof Design"],
+    badge: "Copper & Zinc Infused",
+    image: "/images/products/ro-purifiers/ashma-salto-studio.jpg",
+    isPortrait: false,
+    specs: ["12L Water Storage", "Active Alkaline Minerals", "SMPS Power Supply"],
+    ctaHref: "/products/ro-purifiers/salto",
+    ctaLabel: "View Specs",
   },
 ];
 
 export default function Hero() {
-  const [activeModel, setActiveModel] = useState(HERO_MODELS[0]);
+  const [activeModel, setActiveModel] = useState(HERO_SHOWCASE[0]);
 
   return (
     <section className="relative w-full min-h-screen pt-28 pb-16 overflow-hidden bg-[#FFFAF7] flex flex-col justify-center border-b border-[#DBD7D4]">
@@ -113,50 +132,48 @@ export default function Hero() {
             {/* Product Card Container */}
             <div className="relative rounded-2xl bg-[#FFFFFF] border border-[#DBD7D4] p-6 sm:p-8 shadow-[0_20px_50px_rgba(29,21,16,0.08)]">
               
-              {/* Model Switcher Tabs */}
-              <div className="flex items-center justify-between gap-2 p-1.5 rounded-xl bg-[#F5F0ED] border border-[#DBD7D4] mb-6">
-                {HERO_MODELS.map((model) => (
+              {/* Model / Award Switcher Tabs */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl bg-[#F5F0ED] border border-[#DBD7D4] mb-6">
+                {HERO_SHOWCASE.map((item) => (
                   <button
-                    key={model.id}
-                    onClick={() => setActiveModel(model)}
-                    className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
-                      activeModel.id === model.id
-                        ? "bg-[#FFFFFF] text-[#FF6300] shadow-sm"
+                    key={item.id}
+                    onClick={() => setActiveModel(item)}
+                    className={`py-2 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer truncate ${
+                      activeModel.id === item.id
+                        ? "bg-[#FFFFFF] text-[#008CE2] shadow-sm"
                         : "text-[#716B67] hover:text-[#1D1510]"
                     }`}
                   >
-                    {model.name}
+                    {item.name}
                   </button>
                 ))}
               </div>
 
-              {/* Product Image Frame */}
+              {/* Showcase Image Frame */}
               <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#FAF7F5] border border-[#E8E4E1]">
-                <div className="absolute inset-4 flex items-center justify-center">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeModel.id}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.3 }}
-                      className="relative w-full h-full"
-                    >
-                      <Image
-                        src={activeModel.image}
-                        alt={activeModel.name}
-                        fill
-                        priority
-                        className="object-contain"
-                        sizes="(max-width: 768px) 100vw, 500px"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeModel.id}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{ duration: 0.3 }}
+                    className="relative w-full h-full"
+                  >
+                    <Image
+                      src={activeModel.image}
+                      alt={activeModel.badge}
+                      fill
+                      priority
+                      className={activeModel.isPortrait ? "object-cover object-top" : "object-cover object-center"}
+                      sizes="(max-width: 768px) 100vw, 520px"
+                    />
+                  </motion.div>
+                </AnimatePresence>
 
                 {/* Badge Tag */}
-                <div className="absolute top-3 left-3 bg-[#FFFFFF]/90 backdrop-blur-sm border border-[#DBD7D4] text-[#1D1510] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 z-10">
-                  <span className="w-2 h-2 rounded-full bg-[#FF6300]" />
+                <div className="absolute top-3 left-3 bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#DBD7D4] text-[#1D1510] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 z-10">
+                  <span className="w-2 h-2 rounded-full bg-[#FF6300] animate-pulse" />
                   {activeModel.badge}
                 </div>
               </div>
@@ -168,7 +185,7 @@ export default function Hero() {
                     key={idx}
                     className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-[#F5F0ED] text-[#1D1510] border border-[#DBD7D4]"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6300]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#008CE2]" />
                     {spec}
                   </span>
                 ))}
@@ -177,14 +194,14 @@ export default function Hero() {
               {/* Bottom Guarantee */}
               <div className="mt-6 pt-4 border-t border-[#DBD7D4] flex items-center justify-between text-xs text-[#716B67]">
                 <span className="flex items-center gap-1.5 font-bold uppercase text-[#1D1510]">
-                  <ShieldCheck className="w-4 h-4 text-[#FF6300]" />
-                  100% Genuine Certified
+                  <Award className="w-4 h-4 text-[#FF6300]" />
+                  Awarded &amp; Certified Excellence
                 </span>
                 <Link
-                  href="/products/ro-purifiers"
-                  className="font-bold uppercase text-[#FF6300] hover:text-[#E05500] transition-colors flex items-center gap-1"
+                  href={activeModel.ctaHref}
+                  className="font-bold uppercase text-[#008CE2] hover:text-[#FF6300] transition-colors flex items-center gap-1"
                 >
-                  View Details <ArrowRight className="w-3.5 h-3.5" />
+                  {activeModel.ctaLabel} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 

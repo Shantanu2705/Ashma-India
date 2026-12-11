@@ -66,8 +66,8 @@ export default function WhyChooseUs() {
             <div className="flex items-center gap-6 p-4 rounded-xl bg-[#F0F7FF] border border-[#BAE6FD] max-w-md shadow-sm">
               <Award className="w-10 h-10 text-[#008CE2] shrink-0" />
               <div>
-                <h4 className="text-sm font-bold uppercase tracking-wider text-[#0F265C]">Government & Commercial Approved</h4>
-                <p className="text-xs text-[#0284C7]">Trusted across Siliguri, North Bengal, and pan-India institutions.</p>
+                <h4 className="text-sm font-bold uppercase tracking-wider text-[#0F265C]">News18 Bangla &amp; CII Recognized</h4>
+                <p className="text-xs text-[#0284C7]">Awarded Eminent Leader in Water Treatment Solutions &amp; Kitchen Chimneys.</p>
               </div>
             </div>
           </div>
@@ -75,37 +75,37 @@ export default function WhyChooseUs() {
           {/* Dual Real Photo Showcase */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             
-            {/* Image 1: Domestic Health Promise */}
+            {/* Image 1: Arohan Excellence Award */}
             <div className="relative rounded-2xl overflow-hidden border border-[#DBD7D4] bg-[#FFFFFF] p-2.5 shadow-md group">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F5F0ED]">
                 <Image 
-                  src="/images/products/ro-purifiers/ashma-ro-health-promise.jpg" 
-                  alt="Ashma India Health Promise" 
+                  src="/images/awards/award-arohan-excellence.jpg" 
+                  alt="Ashma Founder Receiving Arohan Entrepreneurial Excellence Award" 
                   fill
-                  className="object-contain p-2 group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 50vw, 300px"
                 />
               </div>
               <div className="p-2.5 text-center">
-                <span className="text-[11px] uppercase tracking-wider font-bold text-[#1D1510] block">Domestic Pure Care</span>
-                <span className="text-[10px] text-[#716B67] uppercase tracking-wider">Multi-Stage RO+UV</span>
+                <span className="text-[11px] uppercase tracking-wider font-bold text-[#1D1510] block">Arohan Excellence Award</span>
+                <span className="text-[10px] text-[#716B67] uppercase tracking-wider">Founder Recognition</span>
               </div>
             </div>
 
-            {/* Image 2: Industrial RO Setup */}
+            {/* Image 2: News18 Gold Trophy & Plant */}
             <div className="relative rounded-2xl overflow-hidden border border-[#DBD7D4] bg-[#FFFFFF] p-2.5 shadow-md group">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F5F0ED]">
                 <Image 
-                  src="/images/products/commercial-ro/commercial-ro-plant-blue-vessels.jpg" 
-                  alt="Ashma Industrial Plant Installation" 
+                  src="/images/awards/trophy-news18-2026.jpg" 
+                  alt="News18 Leadership Conclave 2026 Trophy at Ashma Facility" 
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                   sizes="(max-width: 768px) 50vw, 300px"
                 />
               </div>
               <div className="p-2.5 text-center">
-                <span className="text-[11px] uppercase tracking-wider font-bold text-[#1D1510] block">Commercial Plants</span>
-                <span className="text-[10px] text-[#716B67] uppercase tracking-wider">Heavy-Duty FRP Vessels</span>
+                <span className="text-[11px] uppercase tracking-wider font-bold text-[#1D1510] block">Leadership Conclave 2026</span>
+                <span className="text-[10px] text-[#716B67] uppercase tracking-wider">News18 Bangla Winner</span>
               </div>
             </div>
 

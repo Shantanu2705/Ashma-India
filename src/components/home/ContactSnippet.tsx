@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, PhoneCall, CheckCircle2, MessageSquare } from "lucide-react";
-import Link from "next/link";
+import { PhoneCall, CheckCircle2, MessageSquare } from "lucide-react";
 
 export default function ContactSnippet() {
   const [name, setName] = useState("");

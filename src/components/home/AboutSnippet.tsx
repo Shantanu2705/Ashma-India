@@ -54,7 +54,7 @@ export default function AboutSnippet() {
               <div className="flex -space-x-3">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="w-11 h-11 rounded-full border-2 border-white bg-[#EDE9E6] flex items-center justify-center overflow-hidden shadow-sm">
-                    <img src={`https://i.pravatar.cc/100?img=${i + 12}`} alt="Customer" className="w-full h-full object-cover" />
+                    <Image src={`https://i.pravatar.cc/100?img=${i + 12}`} alt="Customer" width={44} height={44} className="w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -77,19 +77,19 @@ export default function AboutSnippet() {
           <div className="lg:col-span-6 relative">
             <div className="grid grid-cols-12 gap-4 items-center">
               
-              {/* Primary Large Image */}
+              {/* Primary Large Image: Founder Award */}
               <div className="col-span-8 relative rounded-2xl overflow-hidden border border-[#DBD7D4] bg-[#F5F0ED] shadow-md group">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/products/ro-purifiers/ashma-ro-lifestyle.jpg"
-                    alt="Ashma India Pure Water Lifestyle"
+                    src="/images/awards/award-news18-celebrity.jpg"
+                    alt="Ashma India Founder Receiving News18 Bangla Leadership Award 2026"
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                     sizes="(max-width: 1024px) 100vw, 450px"
                   />
                 </div>
                 <div className="p-3 bg-white border-t border-[#DBD7D4] flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1D1510]">Pure Family Health</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1D1510]">News18 Leadership Conclave 2026</span>
                   <span className="w-2 h-2 rounded-full bg-[#FF6300]" />
                 </div>
               </div>
@@ -99,30 +99,30 @@ export default function AboutSnippet() {
                 <div className="relative rounded-xl overflow-hidden border border-[#DBD7D4] bg-[#F5F0ED] shadow-sm group">
                   <div className="relative aspect-square w-full">
                     <Image
-                      src="/images/products/ro-purifiers/ashma-salto-kitchen-lifestyle.jpg"
-                      alt="Ashma RO Kitchen Installation"
+                      src="/images/awards/award-bhaichung-bhutia.jpg"
+                      alt="Ashma Founder with Bhaichung Bhutia at CII Event"
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       sizes="200px"
                     />
                   </div>
                   <div className="p-2 bg-white text-[10px] font-bold uppercase text-center text-[#716B67] border-t border-[#DBD7D4]">
-                    Modern Kitchen
+                    With Bhaichung Bhutia
                   </div>
                 </div>
 
                 <div className="relative rounded-xl overflow-hidden border border-[#DBD7D4] bg-[#F5F0ED] shadow-sm group">
                   <div className="relative aspect-square w-full">
                     <Image
-                      src="/images/company-gallery/gallery-2.jpeg"
-                      alt="Ashma Certified Installation"
+                      src="/images/awards/certificate-news18-2026.jpg"
+                      alt="Ashma Certificate of Appreciation 2026"
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="200px"
                     />
                   </div>
                   <div className="p-2 bg-white text-[10px] font-bold uppercase text-center text-[#716B67] border-t border-[#DBD7D4]">
-                    Field Verified
+                    2026 Award Citation
                   </div>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export default function AboutSnippet() {
   );
 }
 
-function StatCard({ stat, index }: { stat: any, index: number }) {
+function StatCard({ stat, index }: { stat: (typeof STATS)[number], index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-40px" });
   const isBlue = index % 2 === 0;

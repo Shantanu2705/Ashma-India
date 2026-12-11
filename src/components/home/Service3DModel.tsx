@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { ShieldCheck, Cpu, Droplet, Sparkles, Sliders, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Cpu, Droplet, Sparkles, Sliders } from "lucide-react";
 
 const ANATOMY_POINTS = [
   {

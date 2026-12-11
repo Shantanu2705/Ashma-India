@@ -11,10 +11,11 @@ const PRODUCTS = [
     title: "RO Water Purifiers",
     category: "Residential",
     description: "Advanced multi-stage purification for your home with alkaline and copper infusion.",
-    image: "/images/products/ro-purifiers/ashma-ream-salto-alcea-lineup.jpg",
+    image: "/images/products/ro-purifiers/ashma-viat-navy.jpg",
     href: "/products/ro-purifiers",
     className: "col-span-1 md:col-span-2 md:row-span-2",
     featured: true,
+    cover: true,
   },
   {
     title: "Industrial RO Plants",
@@ -23,14 +24,16 @@ const PRODUCTS = [
     image: "/images/products/commercial-ro/industrial-ro-plant-tanks.jpg",
     href: "/products/commercial-ro",
     className: "col-span-1 md:col-span-1 md:row-span-1",
+    cover: false,
   },
   {
     title: "Kitchen Chimneys",
     category: "Home Appliances",
     description: "Smoke-free cooking with powerful suction and auto-clean sensors.",
-    image: "/images/products/chimneys/ashma-eco-chimney-outsmart.jpg",
+    image: "/images/products/chimneys/ashma-salvia-motion-studio.jpg",
     href: "/products/chimneys",
     className: "col-span-1 md:col-span-1 md:row-span-1",
+    cover: true,
   },
   {
     title: "Water Dispensers & Softeners",
@@ -39,6 +42,7 @@ const PRODUCTS = [
     image: "/images/products/dispensers/ashma-water-dispenser.jpg",
     href: "/products/dispensers",
     className: "col-span-1 md:col-span-2 md:row-span-1",
+    cover: false,
   },
 ];
 
@@ -46,7 +50,7 @@ export default function ProductEcosystem() {
   return (
     <section className="py-24 lg:py-32 bg-[#FFFFFF] text-[#1D1510] border-b border-[#DBD7D4]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
           <div className="max-w-2xl">
@@ -101,21 +105,22 @@ export default function ProductEcosystem() {
 
               {/* Product Image Showcase (Clean, Bright, Fully Visible) */}
               <div className={cn(
-                "relative w-full rounded-xl overflow-hidden bg-[#FFFFFF] border border-[#DBD7D4] p-4 flex items-center justify-center my-4 group-hover:scale-[1.02] transition-transform duration-500",
+                "relative w-full rounded-xl overflow-hidden bg-[#FFFFFF] border border-[#DBD7D4] flex items-center justify-center my-4 group-hover:scale-[1.02] transition-transform duration-500",
+                product.cover ? "p-0" : "p-4",
                 product.featured ? "aspect-[16/10] md:aspect-[4/3] min-h-[220px]" : "aspect-[16/9] min-h-[160px]"
               )}>
                 <Image
                   src={product.image}
                   alt={product.title}
                   fill
-                  className="object-contain p-2"
+                  className={product.cover ? "object-cover object-center" : "object-contain p-2"}
                   sizes="(max-width: 768px) 100vw, 500px"
                 />
               </div>
 
               {/* Bottom Action */}
               <div className="z-10 pt-4 border-t border-[#DBD7D4]/60 flex items-center justify-between">
-                <Link 
+                <Link
                   href={product.href}
                   className="inline-flex items-center gap-2 text-xs uppercase font-bold tracking-wider text-[#FF6300] hover:text-[#E05500] transition-colors"
                 >

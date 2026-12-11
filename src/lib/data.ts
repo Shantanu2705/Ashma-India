@@ -26,7 +26,7 @@ export const CATEGORIES: Category[] = [
     slug: "ro-purifiers",
     name: "RO Water Purifiers",
     description: "Advanced multi-stage purification systems ensuring 100% pure and healthy drinking water.",
-    image: "/images/products/ro-purifiers/ashma-ream-salto-alcea-lineup.jpg",
+    image: "/images/products/ro-purifiers/ashma-viat-navy.jpg",
     products: [
       {
         id: "ro-1",
@@ -35,8 +35,11 @@ export const CATEGORIES: Category[] = [
         name: "VIAT",
         description: "SAFE & HEALTHY water purification.",
         features: ["RO+UV+UF+TDS", "12-15 Ltrs/Hr", "8 Ltrs Storage"],
-        image: "/images/products/ro-purifiers/ashma-ro-health-promise.jpg",
-        gallery: ["/images/products/ro-purifiers/ashma-ro-health-promise.jpg"],
+        image: "/images/products/ro-purifiers/ashma-viat-navy.jpg",
+        gallery: [
+          "/images/products/ro-purifiers/ashma-viat-navy.jpg",
+          "/images/products/ro-purifiers/ashma-ro-health-promise.jpg"
+        ],
         mrp: "23,499/-",
         specs: {
           "Flow Rate": "12-15 Ltrs. / Hr.",
@@ -58,8 +61,11 @@ export const CATEGORIES: Category[] = [
         name: "I PURE",
         description: "Pure and simple. The perfect choice for your home.",
         features: ["RO+UV+UF+TDS", "12-15 Ltrs/Hr", "8 Ltrs Storage"],
-        image: "/images/products/ro-purifiers/ashma-ro-lifestyle.jpg",
-        gallery: ["/images/products/ro-purifiers/ashma-ro-lifestyle.jpg"],
+        image: "/images/products/ro-purifiers/ashma-titanium-series.jpg",
+        gallery: [
+          "/images/products/ro-purifiers/ashma-titanium-series.jpg",
+          "/images/products/ro-purifiers/ashma-ro-lifestyle.jpg"
+        ],
         mrp: "21,499/-",
         specs: {
           "Flow Rate": "12-15 Ltrs. / Hr.",
@@ -81,8 +87,11 @@ export const CATEGORIES: Category[] = [
         name: "4G HOT & COLD NORMAL",
         description: "Versatile water purifier with hot, cold, and normal options.",
         features: ["Hot & Cold", "Normal Water Option", "12-15 Ltrs/Hr"],
-        image: "/images/products/ro-purifiers/ashma-ream-alkaline.jpg",
-        gallery: ["/images/products/ro-purifiers/ashma-ream-alkaline.jpg"],
+        image: "/images/products/ro-purifiers/ashma-next-tech-ro.jpg",
+        gallery: [
+          "/images/products/ro-purifiers/ashma-next-tech-ro.jpg",
+          "/images/products/ro-purifiers/ashma-ream-alkaline.jpg"
+        ],
         mrp: "29,999/-",
         specs: {
           "Flow Rate": "12-15 Ltrs. / Hr.",
@@ -104,8 +113,11 @@ export const CATEGORIES: Category[] = [
         name: "STION",
         description: "Copper and Alkaline enhanced purification.",
         features: ["RO+UV+UF+TDS+alkaline", "12-15 Ltrs/Hr", "8 Ltrs Storage"],
-        image: "/images/products/ro-purifiers/ashma-mr-pure-ro.jpg",
-        gallery: ["/images/products/ro-purifiers/ashma-mr-pure-ro.jpg"],
+        image: "/images/products/ro-purifiers/ashma-stion-studio.jpg",
+        gallery: [
+          "/images/products/ro-purifiers/ashma-stion-studio.jpg",
+          "/images/products/ro-purifiers/ashma-mr-pure-ro.jpg"
+        ],
         mrp: "23,499/-",
         specs: {
           "Flow Rate": "12-15 Ltrs. / Hr.",
@@ -127,8 +139,11 @@ export const CATEGORIES: Category[] = [
         name: "Mr. Pure",
         description: "Copper technology with a premium metallic finish.",
         features: ["RO+UV+UF+TDS+Copper", "10 Ltrs Storage", "Smart LED Indicator"],
-        image: "/images/products/ro-purifiers/ashma-mr-pure-ro.jpg",
-        gallery: ["/images/products/ro-purifiers/ashma-mr-pure-ro.jpg"],
+        image: "/images/products/ro-purifiers/ashma-mr-pure-black.jpg",
+        gallery: [
+          "/images/products/ro-purifiers/ashma-mr-pure-black.jpg",
+          "/images/products/ro-purifiers/ashma-mr-pure-ro.jpg"
+        ],
         mrp: "21,999/-",
         specs: {
           "Flow Rate": "12-15 Ltrs. / Hr.",
@@ -150,8 +165,12 @@ export const CATEGORIES: Category[] = [
         name: "SALTO",
         description: "Innovative Technology with Zinc, Copper & Alkaline technology.",
         features: ["RO+UV+UF+TDS+Copper", "12 Ltrs Storage"],
-        image: "/images/products/ro-purifiers/ashma-salto-ro.jpg",
-        gallery: ["/images/products/ro-purifiers/ashma-salto-ro.jpg", "/images/products/ro-purifiers/ashma-salto-hydrate.jpg"],
+        image: "/images/products/ro-purifiers/ashma-salto-studio.jpg",
+        gallery: [
+          "/images/products/ro-purifiers/ashma-salto-studio.jpg",
+          "/images/products/ro-purifiers/ashma-salto-ro.jpg",
+          "/images/products/ro-purifiers/ashma-salto-hydrate.jpg"
+        ],
         mrp: "21,499/-",
         specs: {
           "Flow Rate": "12-15 Ltrs. / Hr.",
@@ -279,7 +298,7 @@ export const CATEGORIES: Category[] = [
     slug: "chimneys",
     name: "Kitchen Chimneys",
     description: "Premium kitchen chimneys for a smoke-free and healthy cooking environment.",
-    image: "/images/products/chimneys/ashma-eco-chimney-outsmart.jpg",
+    image: "/images/products/chimneys/ashma-salvia-motion-studio.jpg",
     products: [
       {
         id: "chimney-1",
@@ -288,8 +307,11 @@ export const CATEGORIES: Category[] = [
         name: "PEARL",
         description: "Experience The Power of Auto Intelligence in Kitchen Chimney.",
         features: ["3 Step + Twin Baffle", "Touch & Monitor Sensor", "Stainless Steel"],
-        image: "/images/products/chimneys/ashma-chimney-premium.jpg",
-        gallery: ["/images/products/chimneys/ashma-chimney-premium.jpg"],
+        image: "/images/products/chimneys/ashma-eco-wabatah-chimney.jpg",
+        gallery: [
+          "/images/products/chimneys/ashma-eco-wabatah-chimney.jpg",
+          "/images/products/chimneys/ashma-chimney-premium.jpg"
+        ],
         mrp: "44,999/-",
         specs: {
           "Speed": "3 Step + Twin Baffle",
@@ -309,8 +331,11 @@ export const CATEGORIES: Category[] = [
         name: "SALVIA LED",
         description: "Hydraulic operated premium kitchen chimney.",
         features: ["Hydraulic Operated", "Touch & Monitor Sensor", "LED Lighting"],
-        image: "/images/products/chimneys/ashma-eco-hydrolic-chimney.jpg",
-        gallery: ["/images/products/chimneys/ashma-eco-hydrolic-chimney.jpg"],
+        image: "/images/products/chimneys/ashma-salvia-motion-dark.jpg",
+        gallery: [
+          "/images/products/chimneys/ashma-salvia-motion-dark.jpg",
+          "/images/products/chimneys/ashma-eco-hydrolic-chimney.jpg"
+        ],
         mrp: "49,999/-",
         specs: {
           "Speed": "3 Step",
@@ -331,8 +356,12 @@ export const CATEGORIES: Category[] = [
         name: "SALVIA MOTION",
         description: "Wave your hand and say good bye to smokey kitchen.",
         features: ["Touch & Monitor Sensor", "Stainless Steel"],
-        image: "/images/products/chimneys/ashma-salvia-motion-chimney.jpg",
-        gallery: ["/images/products/chimneys/ashma-salvia-motion-chimney.jpg"],
+        image: "/images/products/chimneys/ashma-salvia-motion-studio.jpg",
+        gallery: [
+          "/images/products/chimneys/ashma-salvia-motion-studio.jpg",
+          "/images/products/chimneys/ashma-salvia-motion-dark.jpg",
+          "/images/products/chimneys/ashma-salvia-motion-chimney.jpg"
+        ],
         mrp: "33,499/-",
         specs: {
           "Speed": "3 Step",
@@ -352,8 +381,11 @@ export const CATEGORIES: Category[] = [
         name: "RENCÉO",
         description: "Advanced suction technology.",
         features: ["Touch & Monitor Sensor", "Stainless Steel"],
-        image: "/images/products/chimneys/ashma-renceo-chimney.jpg",
-        gallery: ["/images/products/chimneys/ashma-renceo-chimney.jpg"],
+        image: "/images/products/chimneys/ashma-renceo-studio.jpg",
+        gallery: [
+          "/images/products/chimneys/ashma-renceo-studio.jpg",
+          "/images/products/chimneys/ashma-renceo-chimney.jpg"
+        ],
         mrp: "34,999/-",
         specs: {
           "Speed": "3 Step",
@@ -374,7 +406,10 @@ export const CATEGORIES: Category[] = [
         description: "Turbo speed for faster smoke extraction.",
         features: ["3 Step + Turbo", "Touch & Monitor Sensor"],
         image: "/images/products/chimneys/ashma-chimney-diwali.jpg",
-        gallery: ["/images/products/chimneys/ashma-chimney-diwali.jpg"],
+        gallery: [
+          "/images/products/chimneys/ashma-chimney-diwali.jpg",
+          "/images/products/chimneys/ashma-eco-wabatah-chimney.jpg"
+        ],
         mrp: "44,999/-",
         specs: {
           "Speed": "3 Step + Turbo",
@@ -395,7 +430,10 @@ export const CATEGORIES: Category[] = [
         description: "Efficient and simple to use.",
         features: ["Switch Button", "Stainless Steel"],
         image: "/images/products/chimneys/ashma-eco-chimney-outsmart.jpg",
-        gallery: ["/images/products/chimneys/ashma-eco-chimney-outsmart.jpg"],
+        gallery: [
+          "/images/products/chimneys/ashma-eco-chimney-outsmart.jpg",
+          "/images/products/chimneys/ashma-renceo-studio.jpg"
+        ],
         mrp: "22,999/-",
         specs: {
           "Speed": "2 Step",

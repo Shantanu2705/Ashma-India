@@ -1,6 +1,7 @@
 import Hero from "@/components/home/Hero";
 import BrandsMarquee from "@/components/home/BrandsMarquee";
 import AboutSnippet from "@/components/home/AboutSnippet";
+import AwardsAndVideosSection from "@/components/home/AwardsAndVideosSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import ProductEcosystem from "@/components/home/ProductEcosystem";
 import ServicesSection from "@/components/home/ServicesSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <BrandsMarquee />
       <AboutSnippet />
+      <AwardsAndVideosSection />
       <WhyChooseUs />
       <ProductEcosystem />
       <ServicesSection />

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw media source archives (processed assets live under public/)
+/*.zip
+/getmyfb.com_*.mp4

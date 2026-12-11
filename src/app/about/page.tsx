@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
 import AboutSnippet from "@/components/home/AboutSnippet";
+import AwardsAndVideosSection from "@/components/home/AwardsAndVideosSection";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import BrandsMarquee from "@/components/home/BrandsMarquee";
 import ContactSnippet from "@/components/home/ContactSnippet";
 import Image from "next/image";
-import { Target, Compass, Award, ShieldCheck } from "lucide-react";
+import { Target, Compass, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Us | AshmaIndia",
@@ -32,10 +33,10 @@ const MILESTONES = [
     image: "/images/products/chimneys/ashma-chimney-diwali.jpg",
   },
   {
-    year: "2024",
-    title: "50,000+ Happy Families",
-    desc: "Celebrating 15+ years of excellence, trusted by 50,000+ homes, businesses, hotels, and healthcare institutions.",
-    image: "/images/products/ro-purifiers/ashma-ream-alcea-couple.jpg",
+    year: "2026",
+    title: "News18 Leadership Award",
+    desc: "Honoured as Eminent Leader in Water Treatment Solutions & Kitchen Chimneys at the News18 Bangla Leadership Conclave 2026.",
+    image: "/images/awards/award-news18-stage.jpg",
   },
 ];
 
@@ -132,6 +133,7 @@ export default function AboutPage() {
       </section>
 
       <WhyChooseUs />
+      <AwardsAndVideosSection />
       <BrandsMarquee />
       <ContactSnippet />
     </>
