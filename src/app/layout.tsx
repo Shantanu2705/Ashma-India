@@ -17,11 +17,11 @@ export const metadata: Metadata = {
   keywords: ["Water Purifier Services", "RO Installation", "Industrial RO Plant", "Water Treatment Solutions", "Chimney Services", "AMC Services"],
   icons: {
     icon: [
-      { url: "/images/logo.png", type: "image/png" },
+      { url: "/icon.png", type: "image/png" },
       { url: "/favicon.ico", sizes: "any" },
     ],
-    shortcut: "/images/logo.png",
-    apple: "/images/logo.png",
+    shortcut: "/favicon.ico",
+    apple: "/icon.png",
   },
 };
 

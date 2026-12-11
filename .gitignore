@@ -40,7 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw media source archives (processed assets live under public/)
+# raw media source archives & local reference docs (processed assets live under public/)
 /*.zip
+/*.pdf
+/Logo.jpeg
+/extracted_assets/
 /getmyfb.com_*.mp4
 /WhatsApp Video*.mp4
