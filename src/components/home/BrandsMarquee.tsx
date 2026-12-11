@@ -42,9 +42,9 @@ export default function BrandsMarquee() {
           {[...BRAND_LOGOS, ...BRAND_LOGOS, ...BRAND_LOGOS].map((brand, index) => (
             <div
               key={index}
-              className="flex-shrink-0 px-6 py-3 rounded-xl bg-[#F5F0ED] border border-[#DBD7D4] hover:border-[#FF6300] transition-all duration-300 flex items-center justify-center min-w-[170px] h-18 shadow-sm group cursor-pointer"
+              className="flex-shrink-0 px-6 py-3 rounded-xl bg-[#FFFFFF] border border-[#DBD7D4] hover:border-[#008CE2] transition-all duration-300 flex items-center justify-center min-w-[170px] h-18 shadow-sm hover:shadow-md group cursor-pointer"
             >
-              <div className="relative h-10 w-32 flex items-center justify-center grayscale group-hover:grayscale-0 opacity-80 group-hover:opacity-100 transition-all duration-300">
+              <div className="relative h-10 w-32 flex items-center justify-center opacity-100 group-hover:scale-105 transition-transform duration-300">
                 <Image
                   src={brand.logo}
                   alt={`${brand.name} Authorized Partner`}

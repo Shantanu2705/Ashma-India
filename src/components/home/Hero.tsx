@@ -1,224 +1,107 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronDown, CheckCircle2, Award } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-const HERO_SHOWCASE = [
+const HERO_BACKGROUNDS = [
   {
-    id: "award-2026",
-    name: "Award 2026",
-    badge: "News18 Leadership Conclave Winner",
-    image: "/images/awards/award-news18-trophy.jpg",
-    isPortrait: true,
-    specs: ["Eminent Leader 2026", "Water Treatment & Chimneys", "Swagata Enterprise"],
-    ctaHref: "/about",
-    ctaLabel: "Our Honours",
+    src: "/images/awards/award-news18-stage.jpg",
+    alt: "Ashma India Founder Receiving News18 Bangla Leadership Conclave 2026 Award",
+    position: "object-[center_22%]",
   },
   {
-    id: "dignitary",
-    name: "CII & Icons",
-    badge: "With Football Legend Bhaichung Bhutia",
-    image: "/images/awards/award-bhaichung-bhutia.jpg",
-    isPortrait: true,
-    specs: ["CII North Bengal", "Young Indians Partner", "50K+ Happy Families"],
-    ctaHref: "/gallery",
-    ctaLabel: "Award Gallery",
+    src: "/images/awards/award-bhaichung-bhutia.jpg",
+    alt: "Ashma India Founder with Bhaichung Bhutia and CII Leadership Team",
+    position: "object-[center_20%]",
   },
   {
-    id: "viat",
-    name: "Ashma VIAT",
-    badge: "Flagship Navy Series",
-    image: "/images/products/ro-purifiers/ashma-viat-navy.jpg",
-    isPortrait: false,
-    specs: ["Multi-Stage RO+UV+TDS", "12-15 LPH Flow Rate", "Smart LED Display"],
-    ctaHref: "/products/ro-purifiers/viat",
-    ctaLabel: "View Specs",
-  },
-  {
-    id: "salto",
-    name: "Ashma Salto",
-    badge: "Copper & Zinc Infused",
-    image: "/images/products/ro-purifiers/ashma-salto-studio.jpg",
-    isPortrait: false,
-    specs: ["12L Water Storage", "Active Alkaline Minerals", "SMPS Power Supply"],
-    ctaHref: "/products/ro-purifiers/salto",
-    ctaLabel: "View Specs",
+    src: "/images/awards/award-arohan-excellence.jpg",
+    alt: "Ashma India Founder Receiving Arohan Entrepreneurial Excellence Award",
+    position: "object-[center_20%]",
   },
 ];
 
 export default function Hero() {
-  const [activeModel, setActiveModel] = useState(HERO_SHOWCASE[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_BACKGROUNDS.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentBg = HERO_BACKGROUNDS[activeIndex];
 
   return (
-    <section className="relative w-full min-h-screen pt-28 pb-16 overflow-hidden bg-[#FFFAF7] flex flex-col justify-center border-b border-[#DBD7D4]">
-      {/* Warm & Pure Water Ambient Flares */}
-      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#008CE2]/8 blur-[170px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[#242E7F]/7 blur-[160px] rounded-full pointer-events-none" />
-
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Headlines & CTA */}
+    <section className="relative w-full min-h-screen pt-24 pb-16 overflow-hidden bg-[#102657] flex items-center border-b border-[#DBD7D4]">
+      {/* Full-Screen Award Photograph Background */}
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence mode="sync">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="lg:col-span-7 max-w-3xl text-left"
+            key={currentBg.src}
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className="absolute inset-0"
           >
-            {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full border border-[#008CE2]/30 bg-[#F0F7FF] text-[#008CE2] text-xs font-bold tracking-[0.25em] uppercase shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#008CE2] animate-pulse" />
-              Certified Pure Water Solutions
-            </div>
-            
-            {/* Display Headline */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-black uppercase text-[#1D1510] tracking-tight leading-[1.08] mb-6">
-              Pure Water.<br />
-              <span className="text-[#008CE2]">Smart Engineering.</span><br />
-              <span className="text-[#FF6300]">Trusted Living.</span>
-            </h1>
-            
-            {/* Body copy */}
-            <p className="text-base sm:text-lg md:text-xl text-[#716B67] mb-10 max-w-2xl leading-relaxed">
-              Providing advanced water purification, commercial RO systems, industrial water treatment solutions, chimney services, and maintenance support across India.
-            </p>
-            
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <Link
-                href="/products"
-                className="group inline-flex items-center justify-center px-8 py-4 bg-[#FF6300] hover:bg-[#E05500] text-white rounded-full font-bold uppercase tracking-wider text-xs md:text-sm transition-all duration-300 shadow-[0_4px_20px_rgba(255,99,0,0.3)] hover:shadow-[0_6px_25px_rgba(255,99,0,0.4)]"
-              >
-                <span className="flex items-center gap-2">
-                  Explore Products <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-                </span>
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 bg-transparent text-[#1D1510] rounded-full font-bold uppercase tracking-wider text-xs md:text-sm border-2 border-[#1D1510] hover:bg-[#1D1510] hover:text-white transition-all duration-300"
-              >
-                Request Service
-              </Link>
-            </div>
-
-            {/* Trust Metrics */}
-            <div className="mt-12 pt-8 border-t border-[#DBD7D4] grid grid-cols-3 gap-6 max-w-lg">
-              <div>
-                <div className="text-2xl sm:text-3xl font-black text-[#008CE2]">50K+</div>
-                <div className="text-xs uppercase tracking-wider text-[#716B67] font-semibold mt-1">Families Served</div>
-              </div>
-              <div>
-                <div className="text-2xl sm:text-3xl font-black text-[#242E7F]">15+</div>
-                <div className="text-xs uppercase tracking-wider text-[#716B67] font-semibold mt-1">Years Experience</div>
-              </div>
-              <div>
-                <div className="text-2xl sm:text-3xl font-black text-[#FF6300]">24/7</div>
-                <div className="text-xs uppercase tracking-wider text-[#716B67] font-semibold mt-1">Direct Support</div>
-              </div>
-            </div>
+            <Image
+              src={currentBg.src}
+              alt={currentBg.alt}
+              fill
+              priority
+              className={`object-cover ${currentBg.position}`}
+              sizes="100vw"
+            />
           </motion.div>
+        </AnimatePresence>
 
-          {/* Right Column: High-Res Real Product Showcase (Instant & Responsive) */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
-            className="lg:col-span-5 relative"
-          >
-            {/* Product Card Container */}
-            <div className="relative rounded-2xl bg-[#FFFFFF] border border-[#DBD7D4] p-6 sm:p-8 shadow-[0_20px_50px_rgba(29,21,16,0.08)]">
-              
-              {/* Model / Award Switcher Tabs */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl bg-[#F5F0ED] border border-[#DBD7D4] mb-6">
-                {HERO_SHOWCASE.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveModel(item)}
-                    className={`py-2 px-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer truncate ${
-                      activeModel.id === item.id
-                        ? "bg-[#FFFFFF] text-[#008CE2] shadow-sm"
-                        : "text-[#716B67] hover:text-[#1D1510]"
-                    }`}
-                  >
-                    {item.name}
-                  </button>
-                ))}
-              </div>
-
-              {/* Showcase Image Frame */}
-              <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#FAF7F5] border border-[#E8E4E1]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeModel.id}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.3 }}
-                    className="relative w-full h-full"
-                  >
-                    <Image
-                      src={activeModel.image}
-                      alt={activeModel.badge}
-                      fill
-                      priority
-                      className={activeModel.isPortrait ? "object-cover object-top" : "object-cover object-center"}
-                      sizes="(max-width: 768px) 100vw, 520px"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Badge Tag */}
-                <div className="absolute top-3 left-3 bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#DBD7D4] text-[#1D1510] text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5 z-10">
-                  <span className="w-2 h-2 rounded-full bg-[#FF6300] animate-pulse" />
-                  {activeModel.badge}
-                </div>
-              </div>
-
-              {/* Specs Pills */}
-              <div className="mt-6 flex flex-wrap gap-2">
-                {activeModel.specs.map((spec, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-[#F5F0ED] text-[#1D1510] border border-[#DBD7D4]"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#008CE2]" />
-                    {spec}
-                  </span>
-                ))}
-              </div>
-
-              {/* Bottom Guarantee */}
-              <div className="mt-6 pt-4 border-t border-[#DBD7D4] flex items-center justify-between text-xs text-[#716B67]">
-                <span className="flex items-center gap-1.5 font-bold uppercase text-[#1D1510]">
-                  <Award className="w-4 h-4 text-[#FF6300]" />
-                  Awarded &amp; Certified Excellence
-                </span>
-                <Link
-                  href={activeModel.ctaHref}
-                  className="font-bold uppercase text-[#008CE2] hover:text-[#FF6300] transition-colors flex items-center gap-1"
-                >
-                  {activeModel.ctaLabel} <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-
-            </div>
-          </motion.div>
-
-        </div>
+        {/* Deep Water-Navy Blue Overlay Scrim (High Contrast, Zero Black) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0C1D42]/90 via-[#102657]/70 to-[#0C1D42]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0C1D42]/75 via-transparent to-[#0C1D42]/25" />
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="mt-8 flex flex-col items-center gap-2">
-        <span className="text-[10px] uppercase tracking-[0.25em] text-[#716B67] font-bold">Scroll Down</span>
+      {/* Overlay Content */}
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="max-w-3xl text-left"
         >
-          <ChevronDown className="w-4 h-4 text-[#FF6300]" />
+          {/* Display Headline */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] font-black uppercase text-white tracking-tight leading-[1.08] mb-6 drop-shadow-sm">
+            Pure Water.<br />
+            <span className="text-[#60C6FF]">Smart Engineering.</span><br />
+            <span className="text-[#FF7A24]">Trusted Living.</span>
+          </h1>
+
+          {/* Body copy */}
+          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-10 max-w-2xl leading-relaxed font-medium drop-shadow-sm">
+            Providing advanced water purification, commercial RO systems, industrial water treatment solutions, chimney services, and maintenance support across India.
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <Link
+              href="/products"
+              className="group inline-flex items-center justify-center px-8 py-4 bg-[#FF6300] hover:bg-[#E05500] text-white rounded-full font-bold uppercase tracking-wider text-xs md:text-sm transition-all duration-300 shadow-[0_6px_24px_rgba(255,99,0,0.4)] hover:shadow-[0_8px_28px_rgba(255,99,0,0.5)]"
+            >
+              <span className="flex items-center gap-2">
+                Explore Products <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
+              </span>
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center px-8 py-4 bg-white/15 hover:bg-white text-white hover:text-[#0C1D42] backdrop-blur-md rounded-full font-bold uppercase tracking-wider text-xs md:text-sm border-2 border-white/80 transition-all duration-300 shadow-lg"
+            >
+              Request Service
+            </Link>
+          </div>
         </motion.div>
       </div>
     </section>
