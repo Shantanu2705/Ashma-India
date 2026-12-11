@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
@@ -34,54 +33,42 @@ export default function Hero() {
     return () => clearInterval(timer);
   }, []);
 
-  const currentBg = HERO_BACKGROUNDS[activeIndex];
-
   return (
-    <section className="relative w-full min-h-screen pt-24 pb-16 overflow-hidden bg-[#102657] flex items-center border-b border-[#DBD7D4]">
-      {/* Full-Screen Award Photograph Background */}
+    <section className="relative w-full min-h-screen pt-24 pb-16 overflow-hidden bg-[#FFFAF7] flex items-center border-b border-[#DBD7D4]">
+      {/* Full-Screen Crystal Clear Award Photographs (Zero Blur, Zero Overlay Haze) */}
       <div className="absolute inset-0 z-0">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={currentBg.src}
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-            className="absolute inset-0"
+        {HERO_BACKGROUNDS.map((bg, idx) => (
+          <div
+            key={bg.src}
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+              idx === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
           >
             <Image
-              src={currentBg.src}
-              alt={currentBg.alt}
+              src={bg.src}
+              alt={bg.alt}
               fill
-              priority
-              className={`object-cover ${currentBg.position}`}
+              priority={idx === 0}
+              loading={idx === 0 ? "eager" : "lazy"}
+              className={`object-cover ${bg.position}`}
               sizes="100vw"
             />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Deep Water-Navy Blue Overlay Scrim (High Contrast, Zero Black) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C1D42]/90 via-[#102657]/70 to-[#0C1D42]/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0C1D42]/75 via-transparent to-[#0C1D42]/25" />
+          </div>
+        ))}
       </div>
 
       {/* Overlay Content */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="max-w-3xl text-left"
-        >
+        <div className="max-w-3xl text-left">
           {/* Display Headline */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] font-black uppercase text-white tracking-tight leading-[1.08] mb-6 drop-shadow-sm">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[66px] font-black uppercase text-white tracking-tight leading-[1.08] mb-6 [text-shadow:0_2px_12px_rgba(12,29,66,0.95),0_4px_24px_rgba(12,29,66,0.85)]">
             Pure Water.<br />
             <span className="text-[#60C6FF]">Smart Engineering.</span><br />
             <span className="text-[#FF7A24]">Trusted Living.</span>
           </h1>
 
           {/* Body copy */}
-          <p className="text-base sm:text-lg md:text-xl text-white/90 mb-10 max-w-2xl leading-relaxed font-medium drop-shadow-sm">
+          <p className="text-base sm:text-lg md:text-xl text-white mb-10 max-w-2xl leading-relaxed font-semibold [text-shadow:0_2px_10px_rgba(12,29,66,0.98),0_2px_20px_rgba(12,29,66,0.9)]">
             Providing advanced water purification, commercial RO systems, industrial water treatment solutions, chimney services, and maintenance support across India.
           </p>
 
@@ -89,7 +76,7 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
             <Link
               href="/products"
-              className="group inline-flex items-center justify-center px-8 py-4 bg-[#FF6300] hover:bg-[#E05500] text-white rounded-full font-bold uppercase tracking-wider text-xs md:text-sm transition-all duration-300 shadow-[0_6px_24px_rgba(255,99,0,0.4)] hover:shadow-[0_8px_28px_rgba(255,99,0,0.5)]"
+              className="group inline-flex items-center justify-center px-8 py-4 bg-[#FF6300] hover:bg-[#E05500] text-white rounded-full font-bold uppercase tracking-wider text-xs md:text-sm transition-all duration-300 shadow-[0_6px_24px_rgba(255,99,0,0.45)] hover:shadow-[0_8px_28px_rgba(255,99,0,0.55)]"
             >
               <span className="flex items-center gap-2">
                 Explore Products <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
@@ -97,12 +84,12 @@ export default function Hero() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-8 py-4 bg-white/15 hover:bg-white text-white hover:text-[#0C1D42] backdrop-blur-md rounded-full font-bold uppercase tracking-wider text-xs md:text-sm border-2 border-white/80 transition-all duration-300 shadow-lg"
+              className="inline-flex items-center justify-center px-8 py-4 bg-[#FFFFFF] hover:bg-[#008CE2] text-[#0C1D42] hover:text-white rounded-full font-bold uppercase tracking-wider text-xs md:text-sm border-2 border-[#FFFFFF] hover:border-[#008CE2] transition-all duration-300 shadow-lg"
             >
               Request Service
             </Link>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
