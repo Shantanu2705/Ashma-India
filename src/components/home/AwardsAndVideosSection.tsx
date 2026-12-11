@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Award, Play, Trophy, Volume2, VolumeX, X, ZoomIn, Sparkles } from "lucide-react";
+import ShowroomTourVideo from "./ShowroomTourVideo";
 
 const ENDLESS_VIDEOS = [
   {
@@ -256,10 +257,15 @@ export default function AwardsAndVideosSection() {
         </div>
 
         {/* 3 Endless Looping Videos Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 mb-16 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 mb-12 items-stretch">
           {ENDLESS_VIDEOS.map((video) => (
             <EndlessVideoCard key={video.id} video={video} />
           ))}
+        </div>
+
+        {/* Click-to-Play Video With Sound (On-Demand, Non-Looping) */}
+        <div className="mb-16">
+          <ShowroomTourVideo />
         </div>
 
         {/* Founder Awards & Trophies Gallery */}

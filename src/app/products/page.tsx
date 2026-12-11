@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
 import ProductEcosystem from "@/components/home/ProductEcosystem";
+import ShowroomTourVideo from "@/components/home/ShowroomTourVideo";
 import ContactSnippet from "@/components/home/ContactSnippet";
 import { CATEGORIES } from "@/lib/data";
 import Link from "next/link";
@@ -78,6 +79,14 @@ export default function ProductsPage() {
       </section>
 
       <ProductEcosystem />
+
+      {/* Guided Video Product & Franchise Walkthrough (Click-to-Play With Sound) */}
+      <section className="py-20 bg-[#FFFAF7] border-b border-[#DBD7D4]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <ShowroomTourVideo />
+        </div>
+      </section>
+
       <ContactSnippet />
     </>
   );
